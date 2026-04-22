@@ -138,6 +138,7 @@ export async function create(argv) {
       scope: { type: "string" },
       team: { type: "string" },
       dir: { type: "string" },
+      repo: { type: "string" },
       "admin-secret": { type: "string" },
       "cron-secret": { type: "string" },
       "deployment-protection": { type: "string", default: "none" },
@@ -349,7 +350,7 @@ export async function create(argv) {
   }
 
   // 5. Clone
-  const projectDir = await cloneRepo(dir);
+  const projectDir = await cloneRepo(dir, values.repo);
 
   // 6. Link to Vercel
   const linked = await linkProject(projectDir, name, scope);

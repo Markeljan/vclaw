@@ -27,6 +27,7 @@ const usage = `
     --scope <scope>          Vercel team scope
     --team <slug>            Deprecated alias for --scope
     --dir <path>             Clone destination (prompted; default: ./vercel-openclaw)
+    --repo <url>             Git repo to clone (default: vercel-labs/vercel-openclaw)
     --admin-secret <secret>  Admin dashboard password (prompted masked + confirmed when omitted interactively; required non-interactively)
     --cron-secret <hex>      Optional dedicated cron secret
     --deployment-protection <none|sso|password>

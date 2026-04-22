@@ -3,18 +3,19 @@ import { join, resolve } from "node:path";
 import { exec, run } from "../shell.mjs";
 import { spinner } from "../ui.mjs";
 
-const REPO = "https://github.com/vercel-labs/vercel-openclaw.git";
+const DEFAULT_REPO = "https://github.com/vercel-labs/vercel-openclaw.git";
 
-export async function cloneRepo(dir) {
+export async function cloneRepo(dir, repoUrl = DEFAULT_REPO) {
   const target = resolve(dir);
+  const repo = repoUrl || DEFAULT_REPO;
 
   if (existsSync(target)) {
-    return updateExistingDir(target);
+    return updateExistingDir(target, repo);
   }
 
   const spin = spinner(`Cloning vercel-openclaw → ${target}`);
   try {
-    await run("git", ["clone", REPO, target]);
+    await run("git", ["clone", repo, target]);
     spin.succeed(`Cloned vercel-openclaw → ${target}`);
     return target;
   } catch (err) {
@@ -23,13 +24,13 @@ export async function cloneRepo(dir) {
   }
 }
 
-async function updateExistingDir(target) {
+async function updateExistingDir(target, repo) {
   if (!existsSync(join(target, ".git"))) {
     const entries = safeReaddir(target);
     if (entries.length === 0) {
       const spin = spinner(`Cloning vercel-openclaw → ${target}`);
       try {
-        await run("git", ["clone", REPO, target]);
+        await run("git", ["clone", repo, target]);
         spin.succeed(`Cloned vercel-openclaw → ${target}`);
         return target;
       } catch (err) {
